@@ -41,14 +41,18 @@ def collect_episode(env: FireboyWatergirlEnv, policy: StickyRandomPolicy, spawn:
 
     return np.stack(frames), np.stack(actions)
 
-def collect_episodes(env: FireboyWatergirlEnv, out_dir: Path, num_episodes: int, seed: int = 0) -> None:
+def collect_episodes(env: FireboyWatergirlEnv, out_dir: Path, num_episodes: int, seed: int = 0, start_index: int = 0) -> None:
+    """Saves num_episodes NEW episodes starting at start_index, instead of
+    always starting at 0 -- so restarting after a crash/stall can resume
+    instead of overwriting everything already collected."""
     out_dir.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(seed)
 
-    for i in range(num_episodes):
+    for offset in range(num_episodes):
+        i = start_index + offset
         spawn = rng.choice(SPAWN_CHOICES)
         policy = StickyRandomPolicy(rng)
         frames, actions = collect_episode(env, policy, spawn)
         path = out_dir / f"episode_{i:05d}.npz"
-        save_episode(path, frames, actions)
+        save_episode(path, frames, actions, spawn=spawn)
         print(f"saved {path} ({len(actions)} steps) spawn={spawn}")

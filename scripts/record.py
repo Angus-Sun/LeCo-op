@@ -9,9 +9,14 @@ OUT_DIR = Path(__file__).resolve().parent.parent / "data" / "raw"
 
 def main() -> None:
     num_episodes = int(sys.argv[1]) if len(sys.argv) > 1 else 5
-    env = FireboyWatergirlEnv(LEVEL_URL, headless=False)
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    existing = sorted(OUT_DIR.glob("episode_*.npz"))
+    start_index = int(existing[-1].stem.split("_")[1]) + 1 if existing else 0
+
+    env = FireboyWatergirlEnv(LEVEL_URL, headless=True)
     try:
-        collect_episodes(env, OUT_DIR, num_episodes)
+        collect_episodes(env, OUT_DIR, num_episodes, start_index=start_index)
     finally:
         env.close()
 

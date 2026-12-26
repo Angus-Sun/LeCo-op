@@ -8,11 +8,12 @@ OUT_DIR = Path(__file__).resolve().parent.parent / "data" / "dataset_check"
 def main(episode_path: str) -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     path = Path(episode_path)
-    frames, actions = load_episode(path)
+    frames, actions, spawn = load_episode(path)
 
     print(f"{path.name}")
     print(f"  frames: shape={frames.shape} dtype={frames.dtype}")
     print(f"  actions: shape={actions.shape} dtype={actions.dtype}")
+    print(f"  spawn: {spawn}")
 
     expected_frame_count = len(actions) + 1
     if len(frames) != expected_frame_count:
