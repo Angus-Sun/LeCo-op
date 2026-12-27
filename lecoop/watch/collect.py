@@ -2,6 +2,8 @@
 script to collect data of the full episode runs for training later on
 """
 
+from __future__ import annotations
+
 from pathlib import Path
 
 import numpy as np

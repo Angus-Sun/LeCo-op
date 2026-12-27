@@ -14,7 +14,7 @@ def main() -> None:
     existing = sorted(OUT_DIR.glob("episode_*.npz"))
     start_index = int(existing[-1].stem.split("_")[1]) + 1 if existing else 0
 
-    env = FireboyWatergirlEnv(LEVEL_URL, headless=True)
+    env = FireboyWatergirlEnv(LEVEL_URL, headless=False)
     try:
         collect_episodes(env, OUT_DIR, num_episodes, start_index=start_index)
     finally:

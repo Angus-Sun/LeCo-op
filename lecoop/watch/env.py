@@ -10,6 +10,8 @@ MECHANIC_SPAWNS stores useful coordinates of areas next to areas of interest tha
 learn the behaviour of
 """
 
+from __future__ import annotations
+
 import io
 import json
 from pathlib import Path

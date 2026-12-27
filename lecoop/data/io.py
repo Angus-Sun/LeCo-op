@@ -9,6 +9,8 @@ Episodes saved before this existed won't have it -- load_episode falls back
 to "unknown" for those instead of crashing.
 """
 
+from __future__ import annotations
+
 from pathlib import Path
 import numpy as np
 

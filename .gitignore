@@ -24,3 +24,8 @@ wandb/
 .DS_Store
 
 CLAUDE.md
+
+# one-off video/footage generation scripts, not part of the real project
+scripts/make_demo_clip.py
+scripts/make_dataset_clip.py
+scripts/make_full_res_clip.py

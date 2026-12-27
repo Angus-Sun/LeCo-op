@@ -5,3 +5,4 @@ playwright
 pyyaml
 tqdm
 matplotlib
+imageio[ffmpeg]
