@@ -17,6 +17,7 @@ checkpoints/
 runs/
 wandb/
 *.log
+train_log.csv
 
 # editor / OS
 .vscode/
